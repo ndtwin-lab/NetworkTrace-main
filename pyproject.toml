@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "network-trace-old-analytic-framework"
+version = "0.1.0"
+description = "Old flow-sampling analytic framework used for IEEE GLOBECOM paper experiments."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "dpkt>=1.9.8",
+  "matplotlib>=3.10.0",
+  "polars>=1.30.0",
+  "pyarrow>=23.0.0",
+  "PyYAML>=6.0",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+network-analysis = "network_analysis.runtime:main_entry"
+
+[tool.setuptools.packages.find]
+where = ["code/src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["code/src"]
+testpaths = ["tests"]
